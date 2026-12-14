@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Tổng quan – Sale – PhongtroYuno</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="Menu quản lý"></aside>
+
+    <div class="app-main">
+      <header class="app-top" id="apptop"></header>
+
+      <main class="app-content">
+        <div class="page-head">
+          <h1 class="page-title">Tổng quan</h1>
+          <p class="muted" id="hello"></p>
+        </div>
+
+        <div id="msg" aria-live="polite"></div>
+        <div class="stats" id="stats"></div>
+
+        <div class="dash-grid">
+          <div class="stack-lg">
+            <section class="card panel" aria-labelledby="h-today">
+              <div class="panel-head"><h2 id="h-today">Khách đến xem hôm nay</h2></div>
+              <div id="today-list"></div>
+            </section>
+
+            <section class="card panel" aria-labelledby="h-pending">
+              <div class="panel-head">
+                <h2 id="h-pending">Lịch đang chờ nhận</h2>
+                <a class="btn btn-outline btn-sm" href="lich-hen.html?tab=choNhan" id="pending-more">Xem tất cả</a>
+              </div>
+              <div id="pending-list"></div>
+            </section>
+          </div>
+
+          <section class="card panel" aria-labelledby="h-map">
+            <div class="panel-head">
+              <h2 id="h-map">Sơ đồ phòng</h2>
+              <a class="btn btn-outline btn-sm" href="phong.html">Quản lý phòng</a>
+            </div>
+            <div class="occupancy" id="occupancy"></div>
+            <div class="map-legend">
+              <span><i class="free"></i>Phòng trống (ô sáng đèn)</span>
+              <span><i class="rented"></i>Đã thuê</span>
+            </div>
+            <div id="room-map"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/core.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/sale-common.js"></script>
+  <script src="../js/dash-common.js"></script>
+  <script src="../js/sale-tong-quan.js"></script>
+</body>
+</html>

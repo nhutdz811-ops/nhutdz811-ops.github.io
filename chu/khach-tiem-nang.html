@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="vi" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Khách tiềm năng – Chủ trọ – PhongtroYuno</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="Menu quản lý"></aside>
+
+    <div class="app-main">
+      <header class="app-top" id="apptop"></header>
+
+      <main class="app-content">
+        <div class="page-head-row">
+          <div class="page-head">
+            <h1 class="page-title">Khách tiềm năng</h1>
+            <p class="muted" id="count-text" aria-live="polite"></p>
+          </div>
+          <button type="button" class="btn btn-primary btn-lg" id="btn-add">+ Thêm khách</button>
+        </div>
+
+        <div id="msg" aria-live="polite"></div>
+        <div class="stats" id="stats"></div>
+        <div class="tabs" id="tabs" role="group" aria-label="Lọc theo trạng thái"></div>
+
+        <form class="card filters" id="f-form">
+          <div class="field grow">
+            <label for="f-q">Tìm khách</label>
+            <input class="input" id="f-q" type="search" placeholder="Tên, số điện thoại, nhu cầu">
+          </div>
+          <div class="field">
+            <label for="f-nguon">Nguồn khách</label>
+            <select class="select" id="f-nguon"></select>
+          </div>
+          <div class="field">
+            <label for="f-ctv">Người phụ trách</label>
+            <select class="select" id="f-ctv"></select>
+          </div>
+        </form>
+
+        <div class="stack" id="lead-list"></div>
+      </main>
+    </div>
+  </div>
+
+  <dialog id="dlg" aria-labelledby="dlg-title">
+    <form class="dlg-body" id="form-lead" novalidate>
+      <div class="dlg-head">
+        <h2 id="dlg-title">Thêm khách</h2>
+        <button type="button" class="btn btn-ghost icon-btn" id="dlg-close" aria-label="Đóng form">✕</button>
+      </div>
+      <div class="field">
+        <label for="l-ten">Họ và tên</label>
+        <input class="input" id="l-ten" type="text" maxlength="50" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="l-sdt">Số điện thoại</label>
+        <input class="input" id="l-sdt" type="tel" inputmode="numeric" maxlength="10" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="l-nhucau">Nhu cầu</label>
+        <textarea class="textarea" id="l-nhucau" rows="2" maxlength="300" placeholder="Ví dụ: cần phòng khoảng 3 triệu ở Gò Vấp, ở 2 người"></textarea>
+      </div>
+      <div class="two-col">
+        <div class="field">
+          <label for="l-nguon">Nguồn khách</label>
+          <select class="select" id="l-nguon"></select>
+        </div>
+        <div class="field">
+          <label for="l-ctv">Giao cho cộng tác viên</label>
+          <select class="select" id="l-ctv"></select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="l-ghichu">Ghi chú nội bộ</label>
+        <textarea class="textarea" id="l-ghichu" rows="2" maxlength="300"></textarea>
+      </div>
+      <div class="error-text" id="l-error" role="alert"></div>
+      <div class="dlg-actions">
+        <button type="button" class="btn btn-ghost btn-lg" id="dlg-cancel">Hủy</button>
+        <button type="submit" class="btn btn-primary btn-lg">Lưu</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/core.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/hd-common.js"></script>
+  <script src="../js/chu-khach.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Nhật ký thao tác – Chủ trọ – PhongtroYuno</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="Menu quản lý"></aside>
+
+    <div class="app-main">
+      <header class="app-top" id="apptop"></header>
+
+      <main class="app-content">
+        <div class="page-head-row">
+          <div class="page-head">
+            <h1 class="page-title">Nhật ký thao tác</h1>
+            <p class="muted" id="count-text" aria-live="polite"></p>
+          </div>
+          <button type="button" class="btn btn-outline btn-lg" id="btn-csv">Tải bảng CSV</button>
+        </div>
+        <div id="msg" aria-live="polite"></div>
+
+        <form class="card filters" id="f-form">
+          <div class="field grow">
+            <label for="f-q">Tìm trong nhật ký</label>
+            <input class="input" id="f-q" type="search" placeholder="Tên người, phòng, mã hợp đồng, nội dung">
+          </div>
+          <div class="field">
+            <label for="f-nhom">Nhóm</label>
+            <select class="select" id="f-nhom"><option value="">Tất cả nhóm</option></select>
+          </div>
+          <div class="field">
+            <label for="f-nguoi">Người thực hiện</label>
+            <select class="select" id="f-nguoi"><option value="">Tất cả mọi người</option></select>
+          </div>
+          <div class="field date">
+            <label for="f-tu">Từ ngày</label>
+            <input class="input" id="f-tu" type="date">
+          </div>
+          <div class="field date">
+            <label for="f-den">Đến ngày</label>
+            <input class="input" id="f-den" type="date">
+          </div>
+          <div class="filter-actions">
+            <button type="reset" class="btn btn-ghost" id="f-reset">Xóa lọc</button>
+          </div>
+        </form>
+
+        <div class="card log-wrap">
+          <table class="sheet-table log-table">
+            <thead>
+              <tr><th>Thời gian</th><th>Người thực hiện</th><th>Nhóm</th><th>Việc đã làm</th></tr>
+            </thead>
+            <tbody id="log-body"></tbody>
+          </table>
+          <p class="muted log-empty" id="log-empty" hidden>Không có dòng nhật ký nào khớp bộ lọc.</p>
+        </div>
+        <nav class="pager log-pager" id="pager" aria-label="Phân trang"></nav>
+        <p class="note-small">Nhật ký ghi lại ai làm gì và lúc nào: phòng, giá, hợp đồng, hóa đơn, lịch hẹn, tài khoản, hoa hồng và sao lưu. Chỉ giữ 600 dòng gần nhất và nằm trong trình duyệt này, nên hãy tải CSV về lưu nếu cần đối chiếu lâu dài.</p>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/core.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/nhat-ky.js"></script>
+</body>
+</html>

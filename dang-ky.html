@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="vi" data-root="">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Đăng ký – PhongtroYuno</title>
+  <meta name="description" content="Đăng ký tài khoản khách miễn phí tại PhongtroYuno để lưu phòng yêu thích và đặt lịch xem phòng.">
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="auth-split">
+    <section class="auth-hero" aria-label="Giới thiệu">
+      <a class="logo" href="index.html"><span data-logo></span><span class="logo-text">PhongtroYuno</span></a>
+
+      <div class="building" aria-hidden="true">
+        <div class="roof"></div>
+        <div class="facade">
+          <i></i><i class="on"></i><i></i><i></i><i class="on"></i>
+          <i></i><i></i><i class="on"></i><i></i><i></i>
+          <i class="on"></i><i></i><i></i><i></i><i class="on"></i>
+          <i></i><i class="on"></i><i></i><i class="on"></i><i></i>
+        </div>
+      </div>
+
+      <div class="hero-copy">
+        <h1>Một tài khoản, nhiều căn phòng để chọn.</h1>
+        <p>Đăng ký miễn phí để xem phòng trống, so sánh giá và các khoản phí rõ ràng trước khi đi xem.</p>
+      </div>
+    </section>
+
+    <main class="auth-panel">
+      <section class="card auth-card">
+        <h2>Đăng ký tài khoản khách</h2>
+        <form id="form-register" class="stack" novalidate>
+          <div class="field">
+            <label for="ten">Họ và tên</label>
+            <input class="input" id="ten" type="text" autocomplete="name" placeholder="Ví dụ: Lê Thanh Tùng">
+          </div>
+          <div class="field">
+            <label for="sdt">Số điện thoại</label>
+            <input class="input" id="sdt" type="tel" inputmode="numeric" autocomplete="username" placeholder="10 chữ số, bắt đầu bằng 0">
+          </div>
+          <div class="field">
+            <label for="mk">Mật khẩu</label>
+            <input class="input" id="mk" type="password" autocomplete="new-password" placeholder="Ít nhất 6 ký tự">
+          </div>
+          <div class="field">
+            <label for="mk2">Nhập lại mật khẩu</label>
+            <input class="input" id="mk2" type="password" autocomplete="new-password" placeholder="Nhập lại mật khẩu">
+          </div>
+          <div class="field">
+            <label for="nguon">Bạn biết tới chúng tôi qua đâu? (không bắt buộc)</label>
+            <select class="select" id="nguon"></select>
+          </div>
+          <div class="notice" id="ref-note" hidden></div>
+          <div class="error-text" id="error" role="alert"></div>
+          <button type="submit" class="btn btn-primary btn-lg btn-block">Đăng ký</button>
+        </form>
+        <div class="auth-switch">Đã có tài khoản? <a href="dang-nhap.html"><strong>Đăng nhập</strong></a></div>
+        <div class="help">Tài khoản của sale do chủ trọ tạo, không đăng ký tại đây.</div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    DB.init();
+    UI.fillLogos();
+
+    /* Nguồn khách: chọn tay, hoặc tự điền khi vào bằng link giới thiệu của cộng tác viên (?ref=CTV7) */
+    const sel = document.getElementById('nguon');
+    sel.innerHTML = Object.keys(LEAD_SOURCES).map(function (k) { return '<option value="' + k + '">' + Util.esc(LEAD_SOURCES[k]) + '</option>'; }).join('');
+    sel.value = 'website';
+    const ref = (new URLSearchParams(location.search).get('ref') || '').trim().toUpperCase();
+    const refUser = ref ? DB.get('users', []).find(function (u) { return u.vaiTro === 'ctv' && u.maGioiThieu === ref && !u.khoa; }) : null;
+    if (refUser) {
+      sel.value = 'ctv';
+      sel.disabled = true;
+      const note = document.getElementById('ref-note');
+      note.hidden = false;
+      note.textContent = 'Bạn được giới thiệu bởi cộng tác viên ' + refUser.hoTen + '.';
+    }
+
+    document.getElementById('form-register').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const ten = document.getElementById('ten').value.trim();
+      const sdt = document.getElementById('sdt').value.replace(/\s/g, '');
+      const mk = document.getElementById('mk').value;
+      const mk2 = document.getElementById('mk2').value;
+      const err = document.getElementById('error');
+
+      if (ten.length < 2) { err.textContent = 'Vui lòng nhập họ và tên.'; return; }
+      if (!/^0\d{9}$/.test(sdt)) { err.textContent = 'Số điện thoại gồm 10 chữ số, bắt đầu bằng số 0.'; return; }
+      if (mk.length < 6) { err.textContent = 'Mật khẩu cần ít nhất 6 ký tự.'; return; }
+      if (mk !== mk2) { err.textContent = 'Hai lần nhập mật khẩu chưa khớp.'; return; }
+
+      const users = DB.get('users', []);
+      if (users.some(function (u) { return u.sdt === sdt; })) {
+        err.textContent = 'Số điện thoại này đã được đăng ký.';
+        return;
+      }
+
+      const maxId = users.reduce(function (m, u) { return Math.max(m, parseInt(String(u.id).replace(/\D/g, ''), 10) || 0); }, 0);
+      const nu = { id: 'U' + (maxId + 1), hoTen: ten, sdt: sdt, vaiTro: 'khach', nguon: sel.value || 'website', taoLuc: new Date().toISOString() };
+      if (refUser) nu.maCtv = refUser.id;
+      Pw.set(nu, mk);
+      users.push(nu);
+      if (!DB.set('users', users)) { err.textContent = 'Chưa đăng ký được vì không lưu được dữ liệu (bộ nhớ trình duyệt có thể đã đầy). Bạn thử lại sau nhé.'; return; }
+      Lead.ensure({ ten: ten, sdt: sdt, nguon: nu.nguon, nhuCau: 'Đăng ký tài khoản trên website' },
+        { maKhach: nu.id, maCtv: refUser ? refUser.id : null, maPhuTrach: refUser ? refUser.id : null });
+      const msg = ten + ' vừa đăng ký tài khoản (nguồn: ' + LEAD_SOURCES[nu.nguon] + (refUser ? ', do ' + refUser.hoTen + ' giới thiệu' : '') + ').';
+      Notify.add({ den: ['chu'], loai: 'khach', tieuDe: 'Khách mới đăng ký', noiDung: msg, link: 'khach-tiem-nang.html' });
+      if (refUser) Notify.add({ den: [refUser.id], loai: 'khach', tieuDe: 'Khách đăng ký qua link của bạn', noiDung: msg, link: 'khach.html' });
+      location.href = 'dang-nhap.html?dk=1';
+    });
+  </script>
+</body>
+</html>

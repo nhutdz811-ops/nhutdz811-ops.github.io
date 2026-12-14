@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Phòng yêu thích – PhongtroYuno</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="topbar" id="topbar"></header>
+
+  <main class="container narrow">
+    <div class="row-between">
+      <h1 class="page-title">Phòng yêu thích</h1>
+      <span class="muted" id="fav-count" aria-live="polite"></span>
+    </div>
+    <div id="start-note" aria-live="polite"></div>
+    <div class="stack" id="fav-area"></div>
+  </main>
+
+  <!-- Hộp thoại đặt lịch xem: mở ra khi bấm "Đặt lịch xem phòng" -->
+  <dialog id="dlg" aria-labelledby="dlg-title">
+    <form class="dlg-body" id="form-book" novalidate>
+      <div class="dlg-head">
+        <h2 id="dlg-title">Đặt lịch xem phòng</h2>
+        <button type="button" class="btn btn-ghost icon-btn" id="dlg-close" aria-label="Đóng form">✕</button>
+      </div>
+
+      <div class="stack" style="gap: 8px;">
+        <div class="field-title" id="dlg-title-count">Phòng đã chọn</div>
+        <div class="stack" style="gap: 8px;" id="dlg-rooms"></div>
+        <div class="help">Muốn xem thêm phòng khác? Bấm Hủy, tick thêm phòng trong danh sách yêu thích rồi đặt lịch một lần cho tất cả.</div>
+      </div>
+
+      <div class="two-col">
+        <div class="field">
+          <label for="b-ngay">Ngày muốn xem</label>
+          <input class="input" id="b-ngay" type="date">
+        </div>
+        <div class="field">
+          <label for="b-gio">Khung giờ mong muốn</label>
+          <select class="select" id="b-gio">
+            <option value="sang">Sáng (8:00 – 11:30)</option>
+            <option value="chieu">Chiều (13:30 – 17:00)</option>
+            <option value="toi">Tối (18:00 – 20:00)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="b-sdt">Số điện thoại liên hệ</label>
+        <input class="input" id="b-sdt" type="tel" inputmode="numeric">
+        <span class="help">Lấy sẵn từ tài khoản, bạn có thể sửa lại.</span>
+      </div>
+
+      <div class="field">
+        <label for="b-nguon">Bạn biết tới chúng tôi qua đâu?</label>
+        <select class="select" id="b-nguon"></select>
+        <span class="help">Giúp chúng tôi biết kênh nào hiệu quả. Không bắt buộc đổi.</span>
+      </div>
+
+      <div class="field">
+        <label for="b-gc">Ghi chú cho nhân viên (không bắt buộc)</label>
+        <textarea class="textarea" id="b-gc" rows="3" placeholder="Ví dụ: tôi muốn xem sau 17h, đi cùng 1 người bạn"></textarea>
+      </div>
+
+      <div class="notice">Một nhân viên sale sẽ nhận lịch này và gọi xác nhận giờ chính xác với bạn. Bạn theo dõi trạng thái ở mục Lịch hẹn của tôi.</div>
+      <div class="error-text" id="book-error" role="alert"></div>
+
+      <div class="dlg-actions">
+        <button type="button" class="btn btn-ghost btn-lg" id="dlg-cancel">Hủy</button>
+        <button type="submit" class="btn btn-primary btn-lg">Gửi yêu cầu đặt lịch</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/core.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/yeuthich.js"></script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="vi" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Danh sách phòng trọ cho thuê – PhongtroYuno</title>
+  <meta name="description" content="Tìm phòng trọ, studio, căn hộ mini cho thuê tại TP. Hồ Chí Minh. Lọc theo khu vực, giá, diện tích, nội thất và tiện nghi. Giá và phí minh bạch, có nhân viên dẫn xem tận nơi.">
+  <link rel="canonical" href="https://phongtroyuno.example/khach/phong.html">
+  <meta property="og:title" content="Danh sách phòng trọ cho thuê – PhongtroYuno">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#room-grid">Bỏ qua bộ lọc, tới danh sách phòng</a>
+  <header class="topbar" id="topbar"></header>
+
+  <main class="container">
+    <div class="row-between">
+      <h1 class="page-title">Phòng trọ cho thuê</h1>
+      <span class="muted" id="count-text" aria-live="polite"></span>
+    </div>
+
+    <form class="card filters" id="filters">
+      <div class="filter-top">
+        <div class="field grow">
+          <label for="f-tim">Tìm kiếm</label>
+          <input class="input" id="f-tim" type="search" placeholder="Tên, mã phòng, khu vực">
+        </div>
+        <button type="button" class="btn btn-ghost filter-toggle" id="filter-toggle" aria-expanded="false" aria-controls="filter-more">
+          Bộ lọc <span class="badge" id="filter-count" hidden>0</span>
+        </button>
+      </div>
+
+      <div class="filter-more" id="filter-more">
+        <div class="filter-grid">
+          <div class="field">
+            <label for="f-khuvuc">Khu vực</label>
+            <select class="select" id="f-khuvuc"><option value="">Tất cả khu vực</option></select>
+          </div>
+          <div class="field">
+            <label for="f-gia">Khoảng giá</label>
+            <select class="select" id="f-gia">
+              <option value="">Tất cả mức giá</option>
+              <option value="lt2">Dưới 2 triệu</option>
+              <option value="2-3">2 – 3 triệu</option>
+              <option value="3-4">3 – 4 triệu</option>
+              <option value="gt4">Trên 4 triệu</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-dientich">Diện tích</label>
+            <select class="select" id="f-dientich">
+              <option value="">Tất cả diện tích</option>
+              <option value="lt20">Dưới 20 m²</option>
+              <option value="20-30">20 – 30 m²</option>
+              <option value="gt30">Trên 30 m²</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-loai">Loại phòng</label>
+            <select class="select" id="f-loai"><option value="">Tất cả loại phòng</option></select>
+          </div>
+          <div class="field">
+            <label for="f-noithat">Nội thất</label>
+            <select class="select" id="f-noithat"><option value="">Mọi mức nội thất</option></select>
+          </div>
+          <div class="field">
+            <label for="f-nguoi">Số người ở</label>
+            <select class="select" id="f-nguoi">
+              <option value="">Không giới hạn</option>
+              <option value="1">Ở 1 người</option>
+              <option value="2">Ở 2 người</option>
+              <option value="3">Ở 3 người trở lên</option>
+            </select>
+          </div>
+        </div>
+
+        <fieldset class="amen">
+          <legend>Tiện nghi cần có</legend>
+          <div class="amen-list" id="f-tiennghi"></div>
+        </fieldset>
+
+        <div class="filter-foot">
+          <label class="check"><input type="checkbox" id="f-trong"> Chỉ hiện phòng còn trống</label>
+          <div class="field sort">
+            <label for="f-sapxep">Sắp xếp</label>
+            <select class="select" id="f-sapxep">
+              <option value="">Mặc định</option>
+              <option value="trong">Phòng trống lên đầu</option>
+              <option value="giaTang">Giá thấp đến cao</option>
+              <option value="giaGiam">Giá cao đến thấp</option>
+              <option value="dienTich">Diện tích lớn nhất</option>
+            </select>
+          </div>
+          <div class="filter-actions">
+            <button type="submit" class="btn btn-primary" id="btn-apply">Lọc</button>
+            <button type="reset" class="btn btn-ghost" id="btn-reset">Xóa lọc</button>
+          </div>
+        </div>
+      </div>
+    </form>
+
+    <div class="view-switch" role="group" aria-label="Cách xem kết quả">
+      <button type="button" class="tab active" id="v-list" aria-pressed="true">Danh sách</button>
+      <button type="button" class="tab" id="v-map" aria-pressed="false">Sơ đồ khu vực</button>
+    </div>
+
+    <section class="card map-card" id="map-card" hidden aria-label="Sơ đồ khu vực">
+      <div id="area-map"></div>
+      <p class="help">Số trong mỗi chấm là số phòng còn trống ở khu vực đó. Bấm vào chấm để lọc. Đây là sơ đồ minh họa vị trí tương đối; bản đồ thật nằm ở trang chi tiết từng phòng.</p>
+    </section>
+
+    <div class="room-grid" id="room-grid" tabindex="-1"></div>
+    <nav class="pager" id="pager" aria-label="Phân trang"></nav>
+  </main>
+
+  <footer id="footer"></footer>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/core.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/public.js"></script>
+  <script src="../js/phong.js"></script>
+</body>
+</html>

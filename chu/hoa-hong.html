@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="vi" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Hoa hồng – Chủ trọ – PhongtroYuno</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="Menu quản lý"></aside>
+
+    <div class="app-main">
+      <header class="app-top" id="apptop"></header>
+
+      <main class="app-content">
+        <div class="page-head-row">
+          <div class="page-head">
+            <h1 class="page-title">Hoa hồng</h1>
+            <p class="muted">Mỗi hợp đồng có người dẫn khách sinh một khoản hoa hồng bằng tỷ lệ % của tiền thuê một tháng.</p>
+          </div>
+          <button type="button" class="btn btn-outline btn-lg" id="btn-csv">Tải bảng CSV</button>
+        </div>
+        <div id="msg" aria-live="polite"></div>
+        <div class="stats" id="stats"></div>
+
+        <section class="card panel" aria-labelledby="h-set">
+          <div class="panel-head"><h2 id="h-set">Tỷ lệ hoa hồng</h2></div>
+          <form class="two-col" id="form-set" novalidate>
+            <div class="field">
+              <label for="s-sale">Nhân viên sale (%)</label>
+              <input class="input" id="s-sale" type="number" min="0" max="100" step="1" inputmode="numeric">
+            </div>
+            <div class="field">
+              <label for="s-ctv">Cộng tác viên (%)</label>
+              <input class="input" id="s-ctv" type="number" min="0" max="100" step="1" inputmode="numeric">
+            </div>
+            <div class="field filter-actions"><button type="submit" class="btn btn-primary btn-lg">Lưu tỷ lệ</button></div>
+          </form>
+          <div class="error-text" id="set-error" role="alert"></div>
+          <p class="note-small">Tỷ lệ mới chỉ áp dụng cho hợp đồng lập từ lúc này. Các khoản đã ghi giữ nguyên tỷ lệ lúc lập hợp đồng.</p>
+        </section>
+
+        <section class="card panel" aria-labelledby="h-sum">
+          <div class="panel-head"><h2 id="h-sum">Tổng hợp theo người</h2></div>
+          <div id="sum-table"></div>
+        </section>
+
+        <section class="card panel" aria-labelledby="h-list">
+          <div class="panel-head"><h2 id="h-list">Chi tiết từng khoản</h2></div>
+          <div class="tabs" id="tabs" role="group" aria-label="Lọc theo tình trạng"></div>
+          <form class="filters" id="f-form">
+            <div class="field">
+              <label for="f-nguoi">Người nhận</label>
+              <select class="select" id="f-nguoi"></select>
+            </div>
+            <div class="field">
+              <label for="f-thang">Tháng lập hợp đồng</label>
+              <input class="input" id="f-thang" type="month">
+            </div>
+          </form>
+          <div id="list-table"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/core.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/hd-common.js"></script>
+  <script src="../js/hoa-hong.js"></script>
+</body>
+</html>

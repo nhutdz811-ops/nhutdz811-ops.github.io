@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="vi" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Hóa đơn – Chủ trọ – PhongtroYuno</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="Menu quản lý"></aside>
+
+    <div class="app-main">
+      <header class="app-top" id="apptop"></header>
+
+      <main class="app-content">
+        <div class="page-head">
+          <h1 class="page-title">Hóa đơn tiền phòng</h1>
+          <p class="muted">Lập hóa đơn hằng tháng cho từng hợp đồng: nhập chỉ số điện mới, tiền phòng và các phí được tự tính.</p>
+        </div>
+
+        <div id="msg" aria-live="polite"></div>
+
+        <div class="month-nav" role="group" aria-label="Chọn tháng">
+          <button type="button" class="btn btn-ghost icon-btn" id="m-prev" aria-label="Tháng trước">‹</button>
+          <h2 id="m-label" aria-live="polite"></h2>
+          <button type="button" class="btn btn-ghost icon-btn" id="m-next" aria-label="Tháng sau">›</button>
+          <button type="button" class="btn btn-ghost" id="m-now">Về tháng này</button>
+        </div>
+
+        <div class="stats" id="stats"></div>
+
+        <div class="tabs" id="tabs" role="group" aria-label="Lọc hóa đơn"></div>
+        <form class="card filters" id="f-form">
+          <div class="field grow">
+            <label for="f-q">Tìm theo phòng hoặc người thuê</label>
+            <input class="input" id="f-q" type="search" placeholder="Tên phòng, tên người thuê, số điện thoại">
+          </div>
+        </form>
+
+        <div class="stack" id="bill-list"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Hộp thoại lập / sửa hóa đơn -->
+  <dialog id="dlg" class="wide" aria-labelledby="dlg-title">
+    <form class="dlg-body" id="form-bill" novalidate>
+      <div class="dlg-head">
+        <h2 id="dlg-title">Lập hóa đơn</h2>
+        <button type="button" class="btn btn-ghost icon-btn" id="dlg-close" aria-label="Đóng form">✕</button>
+      </div>
+      <p class="soft" id="b-info"></p>
+
+      <section class="form-section">
+        <h3>Chỉ số và số lượng</h3>
+        <div class="grid-fields">
+          <div class="field">
+            <label for="b-cu">Chỉ số điện cũ (kWh)</label>
+            <input class="input" id="b-cu" type="number" readonly>
+            <span class="help">Lấy từ hóa đơn trước (hoặc lúc bàn giao phòng).</span>
+          </div>
+          <div class="field">
+            <label for="b-moi">Chỉ số điện mới (kWh)</label>
+            <input class="input" id="b-moi" type="number" min="0" step="1" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label for="b-nguoi">Số người dùng nước</label>
+            <input class="input" id="b-nguoi" type="number" min="1" step="1" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label for="b-xemay">Số xe máy</label>
+            <input class="input" id="b-xemay" type="number" min="0" step="1" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label for="b-xeoto">Số xe ô tô</label>
+            <input class="input" id="b-xeoto" type="number" min="0" step="1" inputmode="numeric">
+          </div>
+        </div>
+      </section>
+
+      <section class="form-section">
+        <h3>Tiền</h3>
+        <div class="grid-fields">
+          <div class="field">
+            <label for="b-phong">Tiền phòng (đ)</label>
+            <input class="input" id="b-phong" type="number" min="0" step="1000" inputmode="numeric">
+            <span class="help">Mặc định là giá thuê trong hợp đồng. Sửa nếu thuê giữa tháng hoặc có giảm giá.</span>
+          </div>
+          <div class="field">
+            <label for="b-khac">Khoản khác (đ)</label>
+            <input class="input" id="b-khac" type="number" min="0" step="1000" inputmode="numeric" placeholder="0">
+          </div>
+          <div class="field">
+            <label for="b-ghichu">Nội dung khoản khác</label>
+            <input class="input" id="b-ghichu" type="text" maxlength="80" autocomplete="off" placeholder="Ví dụ: sửa vòi nước">
+          </div>
+        </div>
+      </section>
+
+      <section class="form-section">
+        <h3>Chi tiết tính tiền</h3>
+        <div id="b-preview" class="bill-preview" aria-live="polite"></div>
+      </section>
+
+      <div class="error-text" id="b-error" role="alert"></div>
+      <div class="dlg-actions">
+        <button type="button" class="btn btn-ghost btn-lg" id="dlg-cancel">Hủy</button>
+        <button type="submit" class="btn btn-primary btn-lg">Lưu hóa đơn</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Bản xem và in hóa đơn -->
+  <dialog id="dlg-print" class="wide inv-dlg" aria-labelledby="inv-title">
+    <div class="dlg-body">
+      <div class="dlg-head no-print">
+        <h2>Xem và in hóa đơn</h2>
+        <button type="button" class="btn btn-ghost icon-btn" id="print-close" aria-label="Đóng">✕</button>
+      </div>
+      <div class="invoice-sheet" id="sheet"></div>
+      <div class="dlg-actions no-print">
+        <button type="button" class="btn btn-ghost btn-lg" id="print-cancel">Đóng</button>
+        <button type="button" class="btn btn-primary btn-lg" id="print-go">In hóa đơn</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/core.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/hd-common.js"></script>
+  <script src="../js/chu-hoadon.js"></script>
+</body>
+</html>

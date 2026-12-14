@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi" data-root="" data-active="lienhe">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Liên hệ – PhongtroYuno</title>
+  <meta name="description" content="Liên hệ PhongtroYuno qua hotline, Zalo, email hoặc để lại số điện thoại để được gọi lại tư vấn phòng trọ phù hợp.">
+  <link rel="canonical" href="https://phongtroyuno.example/lien-he.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PhongtroYuno">
+  <meta property="og:title" content="Liên hệ – PhongtroYuno">
+  <meta property="og:description" content="Liên hệ PhongtroYuno qua hotline, Zalo, email hoặc để lại số điện thoại để được gọi lại tư vấn phòng trọ phù hợp.">
+  <meta property="og:url" content="https://phongtroyuno.example/lien-he.html">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ContactPage", "name": "Liên hệ PhongtroYuno", "url": "https://phongtroyuno.example/lien-he.html"}</script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#noi-dung">Bỏ qua, tới nội dung chính</a>
+  <header class="topbar" id="topbar"></header>
+  <main id="noi-dung" tabindex="-1">
+    <div class="container narrow">
+      <div class="page-head">
+        <h1 class="page-title">Liên hệ với chúng tôi</h1>
+        <p class="muted">Bạn cần tư vấn chọn phòng hay có thắc mắc? Gọi, nhắn Zalo hoặc để lại số điện thoại, chúng tôi sẽ gọi lại.</p>
+      </div>
+      <div class="contact-layout">
+        <section class="card pad stack" aria-labelledby="h-info">
+          <h2 id="h-info">Thông tin liên hệ</h2>
+          <ul class="contact-list" id="contact-list"></ul>
+        </section>
+        <section class="card pad stack" aria-labelledby="h-form">
+          <h2 id="h-form">Để lại thông tin, chúng tôi gọi lại</h2>
+          <form class="stack" id="contact-form" novalidate>
+            <div class="field"><label for="c-ten">Họ và tên</label><input class="input" id="c-ten" autocomplete="name" maxlength="50" required></div>
+            <div class="field"><label for="c-sdt">Số điện thoại</label><input class="input" id="c-sdt" type="tel" inputmode="numeric" autocomplete="tel" maxlength="12" placeholder="0901234567" required></div>
+            <div class="field"><label for="c-nhucau">Bạn cần phòng như thế nào?</label><textarea class="textarea" id="c-nhucau" rows="4" maxlength="300" placeholder="Ví dụ: khu vực Gò Vấp, dưới 3 triệu, ở 2 người, có ban công"></textarea></div>
+            <div class="hp" aria-hidden="true"><label for="c-web">Để trống ô này</label><input id="c-web" tabindex="-1" autocomplete="off"></div>
+            <p class="notice error" id="c-error" role="alert" hidden></p>
+            <p class="notice" id="c-ok" role="status" hidden></p>
+            <button type="submit" class="btn btn-lg btn-primary" id="c-submit">Gửi thông tin</button>
+            <p class="help">Chúng tôi chỉ dùng số điện thoại để gọi tư vấn. Xem <a href="chinh-sach-bao-mat.html">chính sách bảo mật</a>.</p>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer id="footer"></footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/public.js"></script>
+  <script src="js/lien-he.js"></script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="vi" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Báo cáo – Chủ trọ – PhongtroYuno</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="Menu quản lý"></aside>
+
+    <div class="app-main">
+      <header class="app-top" id="apptop"></header>
+
+      <main class="app-content">
+        <div class="page-head-row">
+          <div class="page-head">
+            <h1 class="page-title">Báo cáo</h1>
+            <p class="muted">Doanh thu và công nợ, hiệu quả của nhân viên, và hiệu quả kênh tiếp thị.</p>
+          </div>
+          <button type="button" class="btn btn-outline btn-lg" id="btn-csv">Tải bảng CSV</button>
+        </div>
+        <div id="msg" aria-live="polite"></div>
+        <div class="tabs" id="tabs" role="group" aria-label="Chọn báo cáo">
+          <button type="button" class="tab" data-tab="doanhthu">Doanh thu và công nợ</button>
+          <button type="button" class="tab" data-tab="nhansu">Nhân viên và CTV</button>
+          <button type="button" class="tab" data-tab="marketing">Tiếp thị</button>
+        </div>
+
+        <!-- 1. Doanh thu -->
+        <div id="tab-doanhthu" class="stack" hidden>
+          <div class="month-nav" role="group" aria-label="Chọn tháng">
+            <button type="button" class="btn btn-ghost icon-btn" id="m-prev" aria-label="Tháng trước">‹</button>
+            <h2 id="m-label" aria-live="polite"></h2>
+            <button type="button" class="btn btn-ghost icon-btn" id="m-next" aria-label="Tháng sau">›</button>
+            <button type="button" class="btn btn-ghost" id="m-now">Về tháng này</button>
+          </div>
+          <div class="stats" id="rev-stats"></div>
+
+          <section class="card panel" aria-labelledby="h-chart">
+            <div class="panel-head">
+              <h2 id="h-chart">Hóa đơn 12 tháng gần nhất</h2>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-table" aria-pressed="false">Xem dạng bảng</button>
+            </div>
+            <div class="legend" aria-label="Chú thích">
+              <span><i class="swatch sw-paid"></i>Đã thu</span>
+              <span><i class="swatch sw-debt"></i>Còn nợ</span>
+            </div>
+            <div class="chart-wrap" id="chart-wrap"></div>
+            <div id="chart-table" hidden></div>
+            <p class="note-small">Tính theo tháng của hóa đơn: hóa đơn tháng nào được cộng vào tháng đó, kể cả khi thu tiền muộn.</p>
+          </section>
+
+          <section class="card panel" aria-labelledby="h-rooms">
+            <div class="panel-head"><h2 id="h-rooms">Tình hình thu tiền theo phòng</h2></div>
+            <div id="room-table"></div>
+          </section>
+        </div>
+
+        <!-- 2. Nhân sự -->
+        <div id="tab-nhansu" class="stack" hidden>
+          <section class="card panel" aria-labelledby="h-sale">
+            <div class="panel-head"><h2 id="h-sale">Nhân viên sale</h2></div>
+            <div id="sale-table"></div>
+            <p class="note-small">Lịch đã nhận và đã dẫn xem tính trên mọi lịch hẹn. Hợp đồng là số hợp đồng mà sale được ghi là người dẫn khách. Tỷ lệ chốt = hợp đồng ÷ lịch đã dẫn xem.</p>
+          </section>
+          <section class="card panel" aria-labelledby="h-ctv">
+            <div class="panel-head"><h2 id="h-ctv">Cộng tác viên</h2></div>
+            <div id="ctv-table"></div>
+            <p class="note-small">Tỷ lệ thuê = khách đã thuê ÷ khách CTV giới thiệu.</p>
+          </section>
+        </div>
+
+        <!-- 3. Tiếp thị -->
+        <div id="tab-marketing" class="stack" hidden>
+          <form class="card filters" id="mk-form">
+            <div class="field">
+              <label for="mk-range">Khoảng thời gian</label>
+              <select class="select" id="mk-range">
+                <option value="7">7 ngày gần nhất</option>
+                <option value="30" selected>30 ngày gần nhất</option>
+                <option value="90">90 ngày gần nhất</option>
+                <option value="0">Toàn bộ</option>
+              </select>
+            </div>
+          </form>
+          <div class="stats" id="mk-stats"></div>
+
+          <section class="card panel" aria-labelledby="h-funnel">
+            <div class="panel-head"><h2 id="h-funnel">Từ người xem web đến người thuê phòng</h2></div>
+            <div id="funnel"></div>
+          </section>
+
+          <section class="card panel" aria-labelledby="h-src">
+            <div class="panel-head"><h2 id="h-src">Hiệu quả theo nguồn khách</h2></div>
+            <div id="src-table"></div>
+          </section>
+
+          <section class="card panel" aria-labelledby="h-top">
+            <div class="panel-head"><h2 id="h-top">Phòng được xem nhiều nhất</h2></div>
+            <div id="top-table"></div>
+            <p class="note-small">Lượt truy cập chỉ đếm khách xem web trên trình duyệt này (nhân viên không tính). Web thật nên dùng Google Analytics hoặc số liệu từ máy chủ.</p>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/core.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/hd-common.js"></script>
+  <script src="../js/income-common.js"></script>
+  <script src="../js/bao-cao.js"></script>
+</body>
+</html>

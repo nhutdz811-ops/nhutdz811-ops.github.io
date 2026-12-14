@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="vi" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Hợp đồng – Chủ trọ – PhongtroYuno</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="Menu quản lý"></aside>
+
+    <div class="app-main">
+      <header class="app-top" id="apptop"></header>
+
+      <main class="app-content">
+        <div class="page-head-row">
+          <div class="page-head">
+            <h1 class="page-title">Hợp đồng thuê</h1>
+            <p class="muted" id="count-text" aria-live="polite"></p>
+          </div>
+          <button type="button" class="btn btn-primary btn-lg" id="btn-add">+ Lập hợp đồng</button>
+        </div>
+
+        <div id="msg" aria-live="polite"></div>
+        <div class="tabs" id="tabs" role="group" aria-label="Lọc hợp đồng"></div>
+
+        <form class="card filters" id="f-form">
+          <div class="field grow">
+            <label for="f-q">Tìm hợp đồng</label>
+            <input class="input" id="f-q" type="search" placeholder="Tên người thuê, số điện thoại, tên phòng, mã hợp đồng">
+          </div>
+        </form>
+
+        <div class="stack" id="lease-list"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Hộp thoại lập / sửa hợp đồng -->
+  <dialog id="dlg" class="wide" aria-labelledby="dlg-title">
+    <form class="dlg-body" id="form-lease" novalidate>
+      <div class="dlg-head">
+        <h2 id="dlg-title">Lập hợp đồng</h2>
+        <button type="button" class="btn btn-ghost icon-btn" id="dlg-close" aria-label="Đóng form">✕</button>
+      </div>
+
+      <section class="form-section">
+        <h3>Phòng và người thuê</h3>
+        <div class="field" id="room-pick">
+          <label for="c-phong">Phòng cho thuê</label>
+          <select class="select" id="c-phong"></select>
+          <span class="help" id="c-phong-help"></span>
+        </div>
+        <div class="grid-fields">
+          <div class="field">
+            <label for="c-ten">Họ tên người thuê</label>
+            <input class="input" id="c-ten" type="text" maxlength="50" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="c-sdt">Số điện thoại</label>
+            <input class="input" id="c-sdt" type="tel" inputmode="numeric" maxlength="10" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="c-nguoi">Số người ở</label>
+            <input class="input" id="c-nguoi" type="number" min="1" step="1" inputmode="numeric">
+            <span class="help" id="c-nguoi-help"></span>
+          </div>
+          <div class="field">
+            <label for="c-xemay">Số xe máy</label>
+            <input class="input" id="c-xemay" type="number" min="0" step="1" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label for="c-xeoto">Số xe ô tô</label>
+            <input class="input" id="c-xeoto" type="number" min="0" step="1" inputmode="numeric">
+          </div>
+        </div>
+      </section>
+
+      <section class="form-section">
+        <h3>Thời hạn và tiền</h3>
+        <div class="grid-fields">
+          <div class="field">
+            <label for="c-bd">Ngày bắt đầu thuê</label>
+            <input class="input" id="c-bd" type="date">
+          </div>
+          <div class="field">
+            <label for="c-kt">Ngày hết hạn hợp đồng</label>
+            <input class="input" id="c-kt" type="date">
+          </div>
+          <div class="field">
+            <label for="c-gia">Giá thuê (đ / tháng)</label>
+            <input class="input" id="c-gia" type="number" min="0" step="50000" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label for="c-coc">Tiền cọc (đ)</label>
+            <input class="input" id="c-coc" type="number" min="0" step="50000" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label for="c-dien">Chỉ số điện ban đầu (kWh)</label>
+            <input class="input" id="c-dien" type="number" min="0" step="1" inputmode="numeric">
+            <span class="help" id="c-dien-help">Số trên đồng hồ điện lúc bàn giao phòng.</span>
+          </div>
+        </div>
+        <p class="help">Phí điện, nước, wifi, rác, giữ xe lấy theo bảng phí của phòng ở mục Quản lý phòng, và được chép vào từng hóa đơn lúc lập.</p>
+        <div class="field">
+          <label for="c-ghichu">Ghi chú</label>
+          <textarea class="textarea" id="c-ghichu" rows="2" maxlength="200" placeholder="Ví dụ: đóng tiền đầu tháng, nuôi mèo được..."></textarea>
+        </div>
+      </section>
+
+      <section class="form-section">
+        <h3>Nguồn khách và hoa hồng</h3>
+        <div class="grid-fields">
+          <div class="field" id="fld-lead">
+            <label for="c-lead">Khách tiềm năng đã có</label>
+            <select class="select" id="c-lead"></select>
+            <span class="help" id="c-lead-help">Chọn để tự điền tên, số điện thoại, nguồn và người dẫn khách.</span>
+          </div>
+          <div class="field">
+            <label for="c-nguon">Nguồn khách</label>
+            <select class="select" id="c-nguon"></select>
+          </div>
+          <div class="field" id="fld-dan">
+            <label for="c-dan">Người dẫn khách (hưởng hoa hồng)</label>
+            <select class="select" id="c-dan"></select>
+            <span class="help" id="c-dan-help"></span>
+          </div>
+        </div>
+      </section>
+
+      <div class="error-text" id="c-error" role="alert"></div>
+      <div class="dlg-actions">
+        <button type="button" class="btn btn-ghost btn-lg" id="dlg-cancel">Hủy</button>
+        <button type="submit" class="btn btn-primary btn-lg" id="c-submit">Lưu hợp đồng</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Hộp thoại trả phòng -->
+  <dialog id="dlg-end" aria-labelledby="end-title">
+    <form class="dlg-body" id="form-end" novalidate>
+      <div class="dlg-head">
+        <h2 id="end-title">Trả phòng</h2>
+        <button type="button" class="btn btn-ghost icon-btn" id="end-close" aria-label="Đóng form">✕</button>
+      </div>
+      <p class="soft" id="end-info"></p>
+      <div class="field">
+        <label for="end-ngay">Ngày trả phòng</label>
+        <input class="input" id="end-ngay" type="date">
+        <span class="help">Không chọn ngày ở tương lai. Phòng sẽ chuyển về "Còn trống" ngay sau khi xác nhận.</span>
+      </div>
+      <div class="settle" id="end-settle" aria-live="polite"></div>
+      <div class="error-text" id="end-error" role="alert"></div>
+      <div class="dlg-actions">
+        <button type="button" class="btn btn-ghost btn-lg" id="end-cancel">Hủy</button>
+        <button type="submit" class="btn btn-primary btn-lg">Xác nhận trả phòng</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/core.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/hd-common.js"></script>
+  <script src="../js/chu-hopdong.js"></script>
+</body>
+</html>

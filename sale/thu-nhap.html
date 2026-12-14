@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="vi" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Thu nhập của tôi – Sale – PhongtroYuno</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="Menu làm việc"></aside>
+
+    <div class="app-main">
+      <header class="app-top" id="apptop"></header>
+
+      <main class="app-content">
+        <div class="page-head">
+          <h1 class="page-title">Thu nhập của tôi</h1>
+          <p class="muted">Hoa hồng được ghi khi khách bạn dẫn xem ký hợp đồng thuê. Chủ trọ sẽ đánh dấu khi đã thanh toán.</p>
+        </div>
+
+        <div class="stats" id="stats"></div>
+
+        <section class="card panel" aria-labelledby="h-perf">
+          <div class="panel-head"><h2 id="h-perf">Kết quả làm việc</h2></div>
+          <div class="perf-grid" id="perf"></div>
+          <p class="note-small">Tỷ lệ chốt thuê = số hợp đồng bạn dẫn khách ÷ số lịch đã dẫn xem.</p>
+        </section>
+
+        <section class="card panel" aria-labelledby="h-list">
+          <div class="panel-head"><h2 id="h-list">Chi tiết hoa hồng</h2></div>
+          <div id="income-table"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/core.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/hd-common.js"></script>
+  <script src="../js/income-common.js"></script>
+  <script>
+    DB.init();
+    var user = Auth.require('sale');
+    if (user) {
+      UI.staffHeader('thunhap', user);
+      Income.render(user.id, document.getElementById('stats'), document.getElementById('income-table'));
+      var p = Perf.sale(user.id);
+      var box = function (l, v) { return '<div><small>' + l + '</small><strong>' + v + '</strong></div>'; };
+      document.getElementById('perf').innerHTML =
+        box('Lịch đã nhận', p.assigned) + box('Đang xử lý', p.doing) + box('Đã dẫn xem', p.viewed) +
+        box('Lịch bị hủy', p.cancelled) + box('Hợp đồng thành công', p.rented) + box('Tỷ lệ chốt thuê', p.rate + '%');
+    }
+  </script>
+</body>
+</html>

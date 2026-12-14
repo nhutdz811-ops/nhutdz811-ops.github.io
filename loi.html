@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi" data-root="">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Có sự cố – PhongtroYuno</title>
+  <meta name="robots" content="noindex">
+  <script>if (location.protocol !== 'file:') document.write('<base href="/">');</script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="error-page" id="noi-dung">
+    <div class="code" aria-hidden="true">!</div>
+    <h1 id="loi-tieu-de">Có sự cố khi mở trang</h1>
+    <p class="soft" id="loi-noi-dung">Đã có lỗi xảy ra. Vui lòng tải lại trang. Nếu lỗi vẫn còn, hãy liên hệ chúng tôi.</p>
+    <ul class="soft" id="loi-goi-y" style="text-align:left;margin:0;padding-left:20px"></ul>
+    <div class="actions">
+      <button type="button" class="btn btn-lg btn-primary" id="loi-thu-lai">Thử lại</button>
+      <a class="btn btn-lg btn-ghost" href="index.html">Về trang chủ</a>
+    </div>
+  </main>
+  <script>
+    (function () {
+      var ma = new URLSearchParams(location.search).get('ma');
+      var kb = {
+        storage: {
+          tieuDe: 'Trình duyệt đang chặn lưu dữ liệu',
+          noiDung: 'PhongtroYuno cần lưu một ít dữ liệu trên thiết bị để hoạt động (phiên đăng nhập, phòng yêu thích). Hiện việc lưu này không dùng được.',
+          goiY: ['Nếu đang dùng cửa sổ ẩn danh, hãy mở lại bằng cửa sổ thường.', 'Kiểm tra trình duyệt có đang chặn cookie và dữ liệu trang web không.', 'Giải phóng dung lượng bộ nhớ của trình duyệt rồi tải lại trang.']
+        }
+      };
+      var x = kb[ma];
+      if (x) {
+        document.getElementById('loi-tieu-de').textContent = x.tieuDe;
+        document.getElementById('loi-noi-dung').textContent = x.noiDung;
+        x.goiY.forEach(function (t) { var li = document.createElement('li'); li.textContent = t; document.getElementById('loi-goi-y').appendChild(li); });
+      }
+      document.getElementById('loi-thu-lai').addEventListener('click', function () { location.href = 'index.html'; });
+    })();
+  </script>
+</body>
+</html>

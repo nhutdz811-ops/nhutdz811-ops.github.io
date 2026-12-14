@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="vi" data-root="">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PhongtroYuno – Tìm phòng trọ rõ giá, rõ địa chỉ tại TP. Hồ Chí Minh</title>
+  <meta name="description" content="PhongtroYuno cho thuê phòng trọ, studio, căn hộ mini tại Gò Vấp, Bình Thạnh, Thủ Đức, Quận 7. Giá và phí minh bạch, ảnh thật, nhân viên dẫn xem tận nơi.">
+  <link rel="canonical" href="https://phongtroyuno.example/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PhongtroYuno">
+  <meta property="og:title" content="PhongtroYuno – Tìm phòng trọ rõ giá, rõ địa chỉ">
+  <meta property="og:description" content="Phòng trọ, studio, căn hộ mini tại TP. Hồ Chí Minh. Giá và phí minh bạch, nhân viên dẫn xem tận nơi.">
+  <meta property="og:url" content="https://phongtroyuno.example/">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[
+    {"@type":"Organization","@id":"https://phongtroyuno.example/#org","name":"PhongtroYuno","url":"https://phongtroyuno.example/","telephone":"+84900000003","email":"lienhe@phongtroyuno.example","address":{"@type":"PostalAddress","streetAddress":"Số 1 đường Mẫu","addressLocality":"Quận Gò Vấp","addressRegion":"TP. Hồ Chí Minh","addressCountry":"VN"}},
+    {"@type":"WebSite","@id":"https://phongtroyuno.example/#web","url":"https://phongtroyuno.example/","name":"PhongtroYuno","inLanguage":"vi","publisher":{"@id":"https://phongtroyuno.example/#org"},"potentialAction":{"@type":"SearchAction","target":"https://phongtroyuno.example/khach/phong.html?q={search_term_string}","query-input":"required name=search_term_string"}}
+  ]}
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#phong-noi-bat">Bỏ qua phần đầu, tới danh sách phòng nổi bật</a>
+  <header class="topbar" id="topbar"></header>
+
+  <main>
+    <section class="home-hero" aria-labelledby="h-hero">
+      <div class="inner">
+        <div>
+          <h1 id="h-hero">Tìm phòng trọ <em>rõ giá, rõ địa chỉ</em>, có người dẫn xem tận nơi</h1>
+          <p class="lead">Mỗi phòng có ảnh chi tiết, bảng phí đầy đủ và nhân viên dẫn xem. Chọn vài phòng ưng ý, đặt một lịch xem chung, đi xem trong cùng một buổi.</p>
+          <form class="card home-search" id="home-search" action="khach/phong.html" method="get" role="search" aria-label="Tìm phòng nhanh">
+            <div class="field">
+              <label for="h-kv">Khu vực</label>
+              <select class="select" id="h-kv" name="kv"><option value="">Mọi khu vực</option></select>
+            </div>
+            <div class="field">
+              <label for="h-gia">Khoảng giá</label>
+              <select class="select" id="h-gia" name="gia">
+                <option value="">Mọi mức giá</option>
+                <option value="lt2">Dưới 2 triệu</option>
+                <option value="2-3">2 – 3 triệu</option>
+                <option value="3-4">3 – 4 triệu</option>
+                <option value="gt4">Trên 4 triệu</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="h-loai">Loại phòng</label>
+              <select class="select" id="h-loai" name="loai"><option value="">Mọi loại phòng</option></select>
+            </div>
+            <button type="submit" class="btn btn-lg btn-primary" id="h-go">Tìm phòng</button>
+          </form>
+        </div>
+        <div class="home-art" id="home-art" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <div class="home-bar"><div class="inner" id="home-bar"></div></div>
+
+    <div class="container">
+      <section class="home-section" id="phong-noi-bat" tabindex="-1" aria-labelledby="h-feat">
+        <div class="row-between">
+          <h2 id="h-feat">Phòng nổi bật</h2>
+          <a href="khach/phong.html" class="btn btn-ghost">Xem tất cả phòng</a>
+        </div>
+        <div class="room-grid" id="featured"></div>
+      </section>
+
+      <section class="home-section" aria-labelledby="h-area">
+        <h2 id="h-area">Chọn theo khu vực</h2>
+        <div class="area-grid" id="areas"></div>
+      </section>
+
+      <section class="home-section" aria-labelledby="h-steps">
+        <h2 id="h-steps">Thuê phòng qua 4 bước</h2>
+        <ol class="steps">
+          <li><b>Tìm phòng</b><span>Lọc theo khu vực, giá, diện tích, nội thất và tiện nghi.</span></li>
+          <li><b>Lưu yêu thích</b><span>Tạo tài khoản miễn phí để lưu và so sánh nhiều phòng.</span></li>
+          <li><b>Đặt lịch xem</b><span>Chọn ngày và khung giờ, gửi một lịch cho tất cả phòng đã chọn.</span></li>
+          <li><b>Đi xem và ký</b><span>Nhân viên sale dẫn xem tận nơi. Ưng phòng nào thì ký hợp đồng phòng đó.</span></li>
+        </ol>
+      </section>
+
+      <section class="home-cta" id="home-cta" aria-label="Bắt đầu"></section>
+    </div>
+  </main>
+
+  <footer id="footer"></footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/public.js"></script>
+  <script src="js/trang-chu.js"></script>
+</body>
+</html>

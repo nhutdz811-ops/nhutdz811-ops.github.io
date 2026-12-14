@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="vi" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Tổng quan – Chủ trọ – PhongtroYuno</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="Menu quản lý"></aside>
+
+    <div class="app-main">
+      <header class="app-top" id="apptop"></header>
+
+      <main class="app-content">
+        <div class="page-head">
+          <h1 class="page-title">Tổng quan</h1>
+          <p class="muted" id="hello"></p>
+        </div>
+
+        <div class="stats stats-6" id="stats"></div>
+
+        <div class="dash-grid">
+          <section class="card panel" aria-labelledby="h-money">
+            <div class="panel-head">
+              <h2 id="h-money">Tiền phòng 6 tháng gần đây</h2>
+              <a class="btn btn-outline btn-sm" href="hoa-don.html">Mở hóa đơn</a>
+            </div>
+            <div class="map-legend">
+              <span><i class="rented"></i>Đã thu</span>
+              <span><i class="free"></i>Chưa thu</span>
+            </div>
+            <div class="bars" id="bars"></div>
+          </section>
+
+          <section class="card panel" aria-labelledby="h-attn">
+            <div class="panel-head"><h2 id="h-attn">Cần chú ý</h2></div>
+            <div id="attn-list"></div>
+          </section>
+        </div>
+
+        <div class="dash-grid">
+          <div class="stack-lg">
+            <section class="card panel" aria-labelledby="h-today">
+              <div class="panel-head">
+                <h2 id="h-today">Khách đến xem hôm nay</h2>
+                <a class="btn btn-outline btn-sm" href="lich-hen.html?loc=homnay">Xem chi tiết</a>
+              </div>
+              <div id="today-list"></div>
+            </section>
+
+            <section class="card panel" aria-labelledby="h-up">
+              <div class="panel-head">
+                <h2 id="h-up">Lịch xem sắp tới</h2>
+                <a class="btn btn-outline btn-sm" href="lich-hen.html?loc=sapToi" id="up-more">Xem tất cả</a>
+              </div>
+              <div id="upcoming-list"></div>
+            </section>
+          </div>
+
+          <section class="card panel" aria-labelledby="h-map">
+            <div class="panel-head">
+              <h2 id="h-map">Sơ đồ phòng</h2>
+              <a class="btn btn-outline btn-sm" href="phong.html">Quản lý phòng</a>
+            </div>
+            <div class="occupancy" id="occupancy"></div>
+            <div class="map-legend">
+              <span><i class="free"></i>Phòng trống (ô sáng đèn)</span>
+              <span><i class="rented"></i>Đã thuê</span>
+            </div>
+            <div id="room-map"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/core.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/sale-common.js"></script>
+  <script src="../js/dash-common.js"></script>
+  <script src="../js/hd-common.js"></script>
+  <script src="../js/chu-tong-quan.js"></script>
+</body>
+</html>

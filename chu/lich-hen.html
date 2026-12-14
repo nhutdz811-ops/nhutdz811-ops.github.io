@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Lịch hẹn – Chủ trọ – PhongtroYuno</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="Menu quản lý"></aside>
+
+    <div class="app-main">
+      <header class="app-top" id="apptop"></header>
+
+      <main class="app-content">
+        <div class="page-head">
+          <h1 class="page-title">Lịch hẹn xem phòng</h1>
+          <p class="muted">Theo dõi toàn bộ lịch của khách và sale. Sale tự nhận lịch và báo cho bạn, không cần bạn duyệt.</p>
+        </div>
+        <div class="tabs" id="tabs" role="group" aria-label="Lọc lịch hẹn"></div>
+        <form class="card filters" id="f-form">
+          <div class="field grow">
+            <label for="f-q">Tìm khách hoặc phòng</label>
+            <input class="input" id="f-q" type="search" placeholder="Tên khách, số điện thoại, tên phòng">
+          </div>
+          <div class="field">
+            <label for="f-sale">Sale phụ trách</label>
+            <select class="select" id="f-sale"><option value="">Tất cả</option></select>
+          </div>
+        </form>
+        <div class="appt-list" id="appt-list"></div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/core.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/sale-common.js"></script>
+  <script src="../js/chu-lichhen.js"></script>
+</body>
+</html>

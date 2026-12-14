@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="vi" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Quản lý phòng – Sale – PhongtroYuno</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="Menu quản lý"></aside>
+
+    <div class="app-main">
+      <header class="app-top" id="apptop"></header>
+
+      <main class="app-content">
+        <div class="page-head">
+          <h1 class="page-title">Quản lý phòng</h1>
+          <p class="muted" id="count-text" aria-live="polite"></p>
+        </div>
+
+        <div id="msg" aria-live="polite"></div>
+
+        <form class="card filters" id="s-form">
+          <div class="field grow">
+            <label for="s-tim">Tìm kiếm</label>
+            <input class="input" id="s-tim" type="search" placeholder="Tên phòng, khu vực, địa chỉ, tiện nghi">
+          </div>
+          <div class="field">
+            <label for="s-tt">Trạng thái</label>
+            <select class="select" id="s-tt">
+              <option value="">Tất cả</option>
+              <option value="trong">Còn trống</option>
+              <option value="dathue">Đã thuê</option>
+            </select>
+          </div>
+          <div class="filter-actions">
+            <button type="reset" class="btn btn-ghost">Xóa lọc</button>
+          </div>
+        </form>
+
+        <div class="stack" id="room-list"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Hộp thoại sửa phòng -->
+  <dialog id="dlg" class="wide" aria-labelledby="dlg-title">
+    <form class="dlg-body" id="form-edit" novalidate>
+      <div class="dlg-head">
+        <h2 id="dlg-title">Sửa phòng</h2>
+        <button type="button" class="btn btn-ghost icon-btn" id="dlg-close" aria-label="Đóng form">✕</button>
+      </div>
+
+      <section class="form-section">
+        <h3>Thông tin phòng</h3>
+        <div class="grid-fields">
+          <div class="field">
+            <label for="e-ten">Tên phòng</label>
+            <input class="input" id="e-ten" type="text" maxlength="40">
+          </div>
+          <div class="field">
+            <label for="e-tt">Trạng thái</label>
+            <select class="select" id="e-tt">
+              <option value="trong">Còn trống</option>
+              <option value="dathue">Đã thuê</option>
+            </select>
+            <span class="help" id="e-tt-help" hidden></span>
+          </div>
+          <div class="field">
+            <label for="e-gia">Giá thuê (đ / tháng)</label>
+            <input class="input" id="e-gia" type="number" min="0" step="50000" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label for="e-dt">Diện tích (m²)</label>
+            <input class="input" id="e-dt" type="number" min="0" step="0.5" inputmode="decimal">
+          </div>
+          <div class="field">
+            <label for="e-kv">Khu vực</label>
+            <input class="input" id="e-kv" type="text" list="kv-list" maxlength="40" autocomplete="off">
+            <datalist id="kv-list"></datalist>
+          </div>
+          <div class="field">
+            <label for="e-tang">Tầng</label>
+            <input class="input" id="e-tang" type="number" min="1" step="1" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label for="e-songuoi">Số người tối đa</label>
+            <input class="input" id="e-songuoi" type="number" min="1" step="1" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label for="e-loai">Loại phòng</label>
+            <select class="select" id="e-loai"></select>
+          </div>
+          <div class="field">
+            <label for="e-noithat">Nội thất</label>
+            <select class="select" id="e-noithat"></select>
+          </div>
+          <div class="field">
+            <label for="e-ma">Mã phòng</label>
+            <input class="input" id="e-ma" type="text" maxlength="20" autocomplete="off" placeholder="Để trống: tự tạo">
+            <span class="help" id="e-ma-help">Dạng KHU-TÒA-SỐ, ví dụ GV-01-101.</span>
+          </div>
+        </div>
+        <details class="price-hist" id="price-hist-box" hidden>
+          <summary>Lịch sử giá thuê</summary>
+          <div id="price-hist"></div>
+        </details>
+        <fieldset class="field addr-group">
+          <legend>Địa chỉ nhà trọ (chính xác)</legend>
+          <div class="grid-fields">
+            <div class="field">
+              <label for="e-sonha">Số nhà</label>
+              <input class="input" id="e-sonha" type="text" maxlength="15" autocomplete="off" placeholder="45 hoặc 12/3A">
+            </div>
+            <div class="field">
+              <label for="e-duong">Tên đường</label>
+              <input class="input" id="e-duong" type="text" maxlength="60" autocomplete="off" placeholder="Quang Trung">
+            </div>
+            <div class="field">
+              <label for="e-phuong">Phường / xã</label>
+              <input class="input" id="e-phuong" type="text" maxlength="40" autocomplete="off" placeholder="Phường 10">
+            </div>
+            <div class="field">
+              <label for="e-quan">Quận / huyện</label>
+              <input class="input" id="e-quan" type="text" maxlength="40" autocomplete="off" placeholder="Quận Gò Vấp">
+            </div>
+          </div>
+          <span class="help" id="addr-preview" aria-live="polite"></span>
+          <span class="help">Khách đã đăng nhập thấy địa chỉ đầy đủ này ở trang chi tiết phòng, và sale thấy khi dẫn khách đi xem. Khách chưa đăng nhập chỉ thấy phường và quận.</span>
+          <label class="sync-box" id="sync-box" hidden>
+            <input type="checkbox" class="checkbox" id="e-sync" checked>
+            <span id="sync-text"></span>
+          </label>
+        </fieldset>
+        <div class="field">
+          <label for="e-tiennghi">Tiện nghi (ngăn cách bằng dấu phẩy)</label>
+          <input class="input" id="e-tiennghi" type="text" placeholder="Ví dụ: Máy lạnh, Ban công, WC riêng">
+        </div>
+        <div class="field">
+          <label for="e-mota">Mô tả</label>
+          <textarea class="textarea" id="e-mota" rows="3" maxlength="600"></textarea>
+        </div>
+      </section>
+
+      <section class="form-section">
+        <h3>Phí hàng tháng</h3>
+        <div class="grid-fields" id="fee-fields"></div>
+      </section>
+
+      <section class="form-section" id="sec-anh">
+        <h3>Ảnh chi tiết phòng <span class="muted" id="img-count"></span></h3>
+        <p class="help">Khách xem toàn bộ các ảnh này ở trang chi tiết phòng, trước khi đặt lịch hẹn. Nên chụp đủ: phòng chính, giường, ban công, nhà vệ sinh, bếp. Ảnh đầu tiên là ảnh bìa hiện ngoài danh sách phòng.</p>
+
+        <label class="dropzone" id="dropzone" for="e-files">
+          <input class="sr-only" id="e-files" type="file" accept="image/*" multiple>
+          <strong>Kéo ảnh vào đây hoặc bấm để chọn nhiều ảnh</strong>
+          <span>Mỗi ảnh tối đa 10 MB. Ảnh được tự thu nhỏ để lưu trong trình duyệt.</span>
+        </label>
+        <div class="error-text" id="img-error" role="alert"></div>
+
+        <div class="img-grid" id="img-grid"></div>
+        <datalist id="nhan-goiy"></datalist>
+
+        <div class="meter" id="mem-meter" aria-live="polite"></div>
+      </section>
+
+      <div class="error-text" id="e-error" role="alert"></div>
+
+      <div class="dlg-actions">
+        <button type="button" class="btn btn-ghost btn-lg" id="dlg-cancel">Hủy</button>
+        <button type="submit" class="btn btn-primary btn-lg">Lưu thay đổi</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/core.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/sale-common.js"></script>
+  <script src="../js/hd-common.js"></script>
+  <script src="../js/sale-phong.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="vi" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Tổng quan – Cộng tác viên – PhongtroYuno</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="Menu cộng tác viên"></aside>
+
+    <div class="app-main">
+      <header class="app-top" id="apptop"></header>
+
+      <main class="app-content">
+        <div class="page-head">
+          <h1 class="page-title" id="hello">Tổng quan</h1>
+          <p class="muted">Giới thiệu khách thuê phòng và nhận hoa hồng khi khách ký hợp đồng.</p>
+        </div>
+        <div id="msg" aria-live="polite"></div>
+
+        <section class="card panel" aria-labelledby="h-ref">
+          <div class="panel-head"><h2 id="h-ref">Link giới thiệu của bạn</h2><span class="ref-code" id="ref-code"></span></div>
+          <p class="muted">Gửi link này cho người cần thuê phòng. Ai đăng ký tài khoản bằng link sẽ tự được ghi là khách của bạn.</p>
+          <div class="copy-row">
+            <input class="input" id="ref-link" type="text" readonly aria-label="Link giới thiệu">
+            <button type="button" class="btn btn-primary btn-lg" id="btn-copy">Sao chép link</button>
+          </div>
+        </section>
+
+        <div class="stats" id="stats"></div>
+
+        <section class="card panel" aria-labelledby="h-perf">
+          <div class="panel-head"><h2 id="h-perf">Khách bạn giới thiệu</h2><a class="btn btn-outline btn-sm" href="khach.html">Quản lý danh sách</a></div>
+          <div class="perf-grid" id="perf"></div>
+          <p class="note-small">Mỗi số điện thoại chỉ thuộc về một người: ai đưa khách vào hệ thống trước thì giữ khách đó.</p>
+        </section>
+
+        <section class="card panel" aria-labelledby="h-list">
+          <div class="panel-head"><h2 id="h-list">Chi tiết hoa hồng</h2></div>
+          <div id="income-table"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/core.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/hd-common.js"></script>
+  <script src="../js/income-common.js"></script>
+  <script src="../js/ctv-tong-quan.js"></script>
+</body>
+</html>

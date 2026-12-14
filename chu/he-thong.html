@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="vi" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Hệ thống và sao lưu – Chủ trọ – PhongtroYuno</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="Menu quản lý"></aside>
+
+    <div class="app-main">
+      <header class="app-top" id="apptop"></header>
+
+      <main class="app-content">
+        <div class="page-head">
+          <h1 class="page-title">Hệ thống và sao lưu</h1>
+          <p class="muted">Dữ liệu của website đang nằm trong trình duyệt này. Hãy tải bản sao lưu về máy thường xuyên.</p>
+        </div>
+
+        <div id="msg" aria-live="polite"></div>
+
+        <section class="card panel" aria-labelledby="h-usage">
+          <div class="panel-head"><h2 id="h-usage">Dung lượng bộ nhớ trình duyệt</h2></div>
+          <div class="meter" id="usage-meter">
+            <div class="meter-bar"><i id="usage-bar" style="width:0"></i></div>
+            <span class="muted" id="usage-text"></span>
+          </div>
+          <p class="muted" id="usage-detail"></p>
+          <p class="note-small">Trình duyệt chỉ cho mỗi trang web khoảng 5 MB. Ảnh phòng chiếm nhiều nhất. Khi gần đầy, hãy bớt ảnh hoặc chuyển sang bản có máy chủ.</p>
+        </section>
+
+        <section class="card panel" aria-labelledby="h-backup">
+          <div class="panel-head"><h2 id="h-backup">Sao lưu và khôi phục</h2></div>
+          <div class="actions-row">
+            <button type="button" class="btn btn-primary btn-lg" id="btn-download">Tải bản sao lưu về máy</button>
+            <button type="button" class="btn btn-outline btn-lg" id="btn-snap">Sao lưu ngay vào trình duyệt</button>
+            <label class="btn btn-ghost btn-lg" for="file-restore" id="lbl-restore">Khôi phục từ file...</label>
+            <input class="sr-only" id="file-restore" type="file" accept="application/json,.json">
+          </div>
+          <p class="note-small">File sao lưu chứa toàn bộ phòng, hợp đồng, hóa đơn, khách và tài khoản (mật khẩu đã được mã hóa). Hãy cất ở nơi an toàn, đừng gửi cho người lạ.</p>
+
+          <h3 class="sub-h">Bản sao lưu tự động trong trình duyệt</h3>
+          <p class="muted">Web tự sao lưu trước mỗi lần nâng cấp dữ liệu, khôi phục hoặc xóa dữ liệu mẫu. Chỉ giữ 2 bản mới nhất, và bị xóa bớt nếu cần chỗ cho dữ liệu đang dùng.</p>
+          <div id="backup-list"></div>
+        </section>
+
+        <section class="card panel" aria-labelledby="h-real">
+          <div class="panel-head"><h2 id="h-real">Bắt đầu dùng dữ liệu thật</h2></div>
+          <p id="real-text" class="muted"></p>
+          <div><button type="button" class="btn btn-ghost btn-danger btn-lg" id="btn-clear">Xóa dữ liệu mẫu để nhập dữ liệu thật</button></div>
+        </section>
+
+        <section class="card panel" aria-labelledby="h-info">
+          <div class="panel-head"><h2 id="h-info">Thông tin hệ thống</h2></div>
+          <table class="fee-table"><tbody id="info-rows"></tbody></table>
+          <div id="mig-log"></div>
+        </section>
+
+        <section class="card panel" aria-labelledby="h-limit">
+          <div class="panel-head"><h2 id="h-limit">Những việc bản này chưa làm được</h2></div>
+          <p class="muted">Website hiện chạy hoàn toàn trong trình duyệt (HTML, CSS, JavaScript và localStorage) theo yêu cầu môn học. Vì vậy:</p>
+          <ul class="plain-list">
+            <li><strong>Dữ liệu không đồng bộ giữa các máy.</strong> Mỗi trình duyệt có một bản dữ liệu riêng. Muốn nhiều người dùng chung phải có máy chủ và cơ sở dữ liệu (ví dụ Node.js hoặc PHP với MySQL).</li>
+            <li><strong>Mật khẩu và phân quyền chỉ bảo vệ ở mức giao diện.</strong> Mật khẩu đã được mã hóa khi lưu, nhưng người rành kỹ thuật vẫn mở được DevTools để xem hoặc sửa dữ liệu. Web thật phải kiểm tra mật khẩu và quyền ở máy chủ.</li>
+            <li><strong>Ảnh phòng lưu chung với dữ liệu nên bị giới hạn dung lượng.</strong> Web thật lưu ảnh thành file riêng trên máy chủ hoặc dịch vụ lưu trữ.</li>
+            <li><strong>Sao lưu tự động trên máy chủ</strong> chỉ làm được khi có máy chủ. Trước mắt hãy tải file sao lưu về máy định kỳ.</li>
+          </ul>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <dialog id="dlg-clear" aria-labelledby="clear-title">
+    <form class="dlg-body" id="form-clear" novalidate>
+      <div class="dlg-head">
+        <h2 id="clear-title">Xóa dữ liệu mẫu</h2>
+        <button type="button" class="btn btn-ghost icon-btn" id="clear-close" aria-label="Đóng">✕</button>
+      </div>
+      <p>Thao tác này xóa toàn bộ <strong>phòng, ảnh, hợp đồng, hóa đơn, lịch hẹn, khách, tài khoản sale và cộng tác viên mẫu</strong>. Tài khoản chủ trọ của bạn được giữ lại.</p>
+      <p class="muted">Web tự sao lưu trước khi xóa. Hãy nhớ đổi mật khẩu mặc định sau đó.</p>
+      <div class="field">
+        <label for="clear-confirm">Gõ chữ XOA để xác nhận</label>
+        <input class="input" id="clear-confirm" type="text" autocomplete="off">
+      </div>
+      <div class="error-text" id="clear-error" role="alert"></div>
+      <div class="dlg-actions">
+        <button type="button" class="btn btn-ghost btn-lg" id="clear-cancel">Hủy</button>
+        <button type="submit" class="btn btn-danger-solid btn-lg">Xóa dữ liệu mẫu</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/core.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/hd-common.js"></script>
+  <script src="../js/he-thong.js"></script>
+</body>
+</html>
